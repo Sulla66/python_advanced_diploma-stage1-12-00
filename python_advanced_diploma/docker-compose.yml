@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - DATABASE_URL=postgresql://diploma_user:diploma_password@db:5432/diploma_db
+    depends_on:
+      - db
+    volumes:
+      - ./app:/app/app  # Монтируем код бэкенда
+      - ./frontend:/app/frontend # Монтируем статический фронтенд
+
+  db:
+    image: postgres:13
+    environment:
+      - POSTGRES_DB=diploma_db
+      - POSTGRES_USER=diploma_user
+      - POSTGRES_PASSWORD=diploma_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
